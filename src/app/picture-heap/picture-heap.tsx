@@ -1,6 +1,7 @@
 import { StaticImageData } from "next/image"
 import { getRandomZIndex, solveForBestGridSize } from "./calculations"
 import { Cell } from "./cell"
+import { useMemo } from "react"
 
 export interface PictureHeapDimensions {
     width: number
@@ -21,9 +22,12 @@ export function PictureHeap({
 }) {
     const { m, n } = solveForBestGridSize(dimensions.width - dimensions.imageSize, dimensions.height - dimensions.imageSize, images.length)
     const gridLength = m * n
-    const imagesToShow = images.slice(0, gridLength)
 
-    console.log(showDebug)
+    const imagesToShow = useMemo(() => images.slice(0, gridLength), [images, gridLength])
+
+    const zIndexes = useMemo(() => {
+        return imagesToShow.map(() => getRandomZIndex(images.length))
+    }, [imagesToShow, images.length])
 
     return (
         <div className={`relative grid ${className ?? ''}`} style={{
@@ -35,7 +39,7 @@ export function PictureHeap({
         }}>
             {imagesToShow.map((image, index) => (
                 <div key={index} className="relative" style={{
-                    zIndex: getRandomZIndex(images.length),
+                    zIndex: zIndexes[index],
                 }}>
                     <Cell image={image} imageSize={dimensions.imageSize} showDebug={showDebug} />
                 </div>

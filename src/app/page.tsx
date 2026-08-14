@@ -7,6 +7,8 @@ import { getPicturesInRandomOrder } from "./consts"
 export default function Home() {
     const padding = 8 // px
 
+    const [images] = useState(() => getPicturesInRandomOrder())
+
     const [dimensions, setDimensions] = useState<PictureHeapDimensions>({
         width: 0,
         height: 0,
@@ -39,14 +41,14 @@ export default function Home() {
         <div className="block w-screen h-screen bg-[#DBDBDB] text-[#ffff00]" style={{
             padding: `${padding}px`,
         }}>
-            <PictureHeap images={getPicturesInRandomOrder()} dimensions={dimensions} className="w-full h-full" showDebug={showDebug} />
+            <PictureHeap images={images} dimensions={dimensions} className="w-full h-full" showDebug={showDebug} />
 
             <a className="absolute top-4 left-4 z-[999] mix-blend-difference" href="https://adrw.page"><p>← home</p></a>
             <p className="absolute bottom-4 left-4 z-[999] mix-blend-difference">refresh the page to shuffle pictures</p>
             <div className="absolute top-4 right-4 z-[999] w-8 h-8 flex items-center justify-center"
                 onMouseOver={() => setShowDebug(true)}
                 onMouseOut={() => setShowDebug(false)}>
-                <p className="">👁️</p>
+                <p className="cursor-default">👁️</p>
             </div>
         </div>
     )

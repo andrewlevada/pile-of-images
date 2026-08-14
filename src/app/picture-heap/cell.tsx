@@ -34,7 +34,7 @@ export function Cell({ image, imageSize, showDebug }: { image: StaticImageData; 
 
             {showDebug && (
                 <div className="absolute top-0 left-0 w-full h-full border-[#ff00ff] border z-[999]">
-                    <p className="absolute translate-x-[-50%] translate-y-[-50%] text-[#ff00ff]" style={{ top: position.y, left: position.x }}>＋</p>
+                    <p className="absolute translate-x-[-100%] translate-y-[-100%] text-[#ff00ff]" style={{ top: position.y, left: position.x }}>＋</p>
                 </div>
             )}
 
@@ -42,8 +42,8 @@ export function Cell({ image, imageSize, showDebug }: { image: StaticImageData; 
                 <div className="absolute border border-black" style={{
                     top: position.y - imageSize / 2,
                     left: position.x - imageSize / 2,
-                    width: imageSize,
-                    height: imageSize,
+                    width: imageSize - 16,
+                    height: imageSize - 16,
                 }}>
                 </div>
             )}
