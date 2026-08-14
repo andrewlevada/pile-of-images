@@ -20,3 +20,33 @@ body {
   font-family: "IBM Plex Sans", sans-serif;
   font-size: 15px;
 }
+
+.bbbtttooonnn {
+  background: #eeeeee;
+  padding: 4px 20px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  color: #222222;
+  transition: all 75ms ease-in-out;
+}
+
+.bbbtttooonnn:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+.staggered-appearence {
+  opacity: 0;
+  animation: staggered-appearence 10ms ease-in-out;
+  animation-fill-mode: forwards;
+}
+
+@keyframes staggered-appearence {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

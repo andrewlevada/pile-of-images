@@ -38,8 +38,9 @@ export function PictureHeap({
             padding: `${dimensions.imageSize / 2}px`,
         }}>
             {imagesToShow.map((image, index) => (
-                <div key={index} className="relative" style={{
+                <div key={index} className="relative staggered-appearence" style={{
                     zIndex: zIndexes[index],
+                    animationDelay: `${Math.round(zIndexes[index] / 8) * 60 + zIndexes[index] * 3}ms`,
                 }}>
                     <Cell image={image} imageSize={dimensions.imageSize} showDebug={showDebug} />
                 </div>

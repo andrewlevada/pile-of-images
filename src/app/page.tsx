@@ -43,8 +43,19 @@ export default function Home() {
         }}>
             <PictureHeap images={images} dimensions={dimensions} className="w-full h-full" showDebug={showDebug} />
 
-            <a className="absolute top-4 left-4 z-[999] mix-blend-difference" href="https://adrw.page"><p>← home</p></a>
-            <p className="absolute bottom-4 left-4 z-[999] mix-blend-difference">refresh the page to shuffle pictures</p>
+            <div className="absolute top-8 bottom-8 z-[999] flex flex-col items-center justify-between left-1/2 -translate-x-1/2">
+                <a className="bbbtttooonnn" href="https://adrw.page">
+                    <p>← go back home</p>
+                </a>
+
+                <button className="bbbtttooonnn" onClick={() => {
+                    window.location.reload()
+                }}>
+                    <p className="">refresh</p>
+                </button>
+            </div>
+
+
             <div className="absolute top-4 right-4 z-[999] w-8 h-8 flex items-center justify-center"
                 onMouseOver={() => setShowDebug(true)}
                 onMouseOut={() => setShowDebug(false)}>
